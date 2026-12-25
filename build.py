@@ -263,6 +263,15 @@ ITEMS = [
          review="리뷰 38,577 · 평점 4.7",
          point="해맑은푸드 백진미채 400g · 오징어 88% · 지퍼백",
          topic="진미채볶음, 하루 만에 돌처럼 딱딱해졌다면 | 해맑은푸드 백진미채 (냉동) 400g 15,980원"),
+    dict(ep=37, yt="7eUPlYdMBLU", url="https://link.coupang.com/a/jzzLMRAKs0",
+         url2="https://link.coupang.com/a/jvYyszI4l2",
+         url2_label="코멧 밀폐용기 10조 보기 · 22,990원 (2026-12-25)",
+         name="곰곰 국내산 포기김치 4kg × 1개 (냉장·HACCP)",
+         label="김치·반찬 · 대용량", cats=["kimchi", "bulk"], emoji="🥬",
+         price="20,400원", unit="100g당 510원 · 로켓프레시", tracked="2026-12-25",
+         review="리뷰 3.3만+ · 평점 4.5",
+         point="4kg은 약 4리터 → 1리터 통 4~5개 · 용기는 코멧 BPA FREE 밀폐용기 10조 세트 22,990원(1조당 2,299원꼴) · 2026-12-25 기준",
+         topic="김치 4kg 사면 반찬통 몇 개가 필요할까?"),
 ]
 
 LABEL_TO_FILTER = [
@@ -281,6 +290,10 @@ def card_html(it):
     copy_id = f"name-{it['ep']:02d}"
     tag = f'<span class="tag">{esc(it["label"])}</span>' if it["label"] else ""
     compare = f'{it["review"]} · {it["point"]}'
+    extra = ""
+    if it.get("url2"):
+        extra = f'''
+          <a class="btn btn-ghost" style="grid-column:1/-1" href="{esc(it['url2'])}" target="_blank" rel="sponsored nofollow noopener">🥡 {esc(it.get('url2_label', '함께 본 상품 보기'))}</a>'''
     return f'''      <article class="card" data-cats="{cats}" data-ep="{it['ep']}" id="ep-{it['ep']:02d}">
         <div class="card-head">
           <span class="ep">EP {it['ep']:02d}</span>
@@ -301,7 +314,7 @@ def card_html(it):
         </div>
         <div class="cta">
           <a class="btn btn-primary" href="{esc(it['url'])}" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-ghost" href="https://youtube.com/shorts/{it['yt']}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.2-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6z"/></svg> 쇼츠 보기</a>
+          <a class="btn btn-ghost" href="https://youtube.com/shorts/{it['yt']}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.2-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6z"/></svg> 쇼츠 보기</a>{extra}
         </div>
       </article>'''
 
